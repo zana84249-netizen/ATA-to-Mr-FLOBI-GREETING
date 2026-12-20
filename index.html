@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>From ATA to Mr FLOBI</title>
-
 <style>
 * {
   box-sizing: border-box;
@@ -29,7 +28,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 18px;
   line-height: 1.85;
-  font-weight: 400;
   white-space: pre-wrap;
   overflow-wrap: break-word;
 }
@@ -39,8 +37,7 @@ body {
   width: 2px;
   height: 20px;
   background: white;
-  margin-left: 3px;
-  animation: blink 0.8s infinite;
+  animation: blink .8s infinite;
   vertical-align: middle;
 }
 
@@ -49,14 +46,8 @@ body {
 }
 
 @media (max-width: 600px) {
-  body {
-    padding: 25px 17px;
-  }
-
-  #letter {
-    font-size: 16px;
-    line-height: 1.8;
-  }
+  body { padding: 25px 17px; }
+  #letter { font-size: 16px; }
 }
 </style>
 </head>
@@ -67,7 +58,16 @@ body {
 </div>
 
 <script>
-const message = `Dear/ Falobi, Oluwafemi
+const message = `Hi Mr Falobi,
+
+I hope you have a wonderful day!
+
+From ATA, with respect.
+
+Happy Christmas
+
+
+Dear/ Falobi, Oluwafemi
 
 First of all, please accept my apologies for raising this request Following our online interview on 17 December.
 
@@ -105,14 +105,12 @@ Ata A Karam`;
 
 const output = document.getElementById("letter");
 const cursor = document.getElementById("cursor");
-
 let index = 0;
 
 function typeNextCharacter() {
   if (index < message.length) {
     output.textContent += message.charAt(index);
     index++;
-    window.scrollTo(0, document.body.scrollHeight);
     setTimeout(typeNextCharacter, 25);
   } else {
     cursor.style.display = "none";
