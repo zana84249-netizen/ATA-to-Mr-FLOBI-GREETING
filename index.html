@@ -5,69 +5,104 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>From ATA to Mr FLOBI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: #000;
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #101126, #171832, #080b1c);
+  color: white;
+  font-family: Georgia, serif;
   padding: 35px 22px;
 }
 
 .container {
   max-width: 850px;
-  margin: 0 auto;
+  margin: auto;
+}
+
+.greeting {
+  text-align: center;
+  padding: 35px 10px 55px;
+}
+
+.greeting div {
+  margin: 28px 0;
+  min-height: 35px;
+  font-weight: bold;
+  text-shadow: 0 0 12px rgba(255,255,255,.2);
+}
+
+#line1 { font-size: clamp(32px, 6vw, 48px); }
+#line2 { font-size: clamp(22px, 4vw, 29px); }
+#line3 { font-size: clamp(20px, 3.5vw, 25px); }
+
+#christmas {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 8vw, 60px);
+  margin-top: 30px;
+}
+
+#readTitle {
+  text-align: center;
+  font-size: clamp(21px, 4vw, 30px);
+  font-weight: bold;
+  margin: 20px 0 45px;
 }
 
 #letter {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Georgia, serif;
   font-size: 18px;
-  line-height: 1.85;
+  line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: break-word;
+  text-align: left;
 }
 
 .cursor {
   display: inline-block;
   width: 2px;
-  height: 20px;
+  height: 22px;
   background: white;
   animation: blink .8s infinite;
-  vertical-align: middle;
 }
 
 @keyframes blink {
   50% { opacity: 0; }
-}
-
-@media (max-width: 600px) {
-  body { padding: 25px 17px; }
-  #letter { font-size: 16px; }
 }
 </style>
 </head>
 
 <body>
 <div class="container">
+
+  <div class="greeting">
+    <div id="line1"></div>
+    <div id="line2"></div>
+    <div id="line3"></div>
+    <div id="christmas"></div>
+  </div>
+
+  <div id="readTitle"></div>
   <div id="letter"></div><span class="cursor" id="cursor"></span>
+
 </div>
 
 <script>
-const message = `Hi Mr Falobi,
+const greetings = [
+  ["line1", "Hi Mr Falobi,"],
+  ["line2", "I hope you have a wonderful day!"],
+  ["line3", "From ATA, with respect."]
+];
 
-I hope you have a wonderful day!
+const christmas = "Happy Christmas";
+const readTitle = "Please Read My EMAIL.....";
 
-From ATA, with respect.
-
-Happy Christmas
-
-
-Dear/ Falobi, Oluwafemi
+const letter = `Dear/ Falobi, Oluwafemi
 
 First of all, please accept my apologies for raising this request Following our online interview on 17 December.
 
@@ -103,22 +138,68 @@ Thank you very much for your time, consideration and understanding.
 Kind regards,
 Ata A Karam`;
 
-const output = document.getElementById("letter");
-const cursor = document.getElementById("cursor");
-let index = 0;
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
-function typeNextCharacter() {
-  if (index < message.length) {
-    output.textContent += message.charAt(index);
-    index++;
-    setTimeout(typeNextCharacter, 25);
-  } else {
-    cursor.style.display = "none";
+let audioContext;
+
+function clickSound() {
+  if (!audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = 650;
+  gain.gain.value = 0.025;
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.035);
+}
+
+async function typeText(element, text, delay, sound = false) {
+  for (const character of text) {
+    element.textContent += character;
+
+    if (sound && character !== " ") {
+      clickSound();
+    }
+
+    await sleep(delay);
   }
 }
 
+async function startPage() {
+  try {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    await audioContext.resume();
+  } catch (error) {
+    audioContext = null;
+  }
+
+  for (const [id, text] of greetings) {
+    await typeText(document.getElementById(id), text, 65, true);
+    await sleep(500);
+  }
+
+  await sleep(400);
+  await typeText(document.getElementById("christmas"), christmas, 90);
+  await sleep(1200);
+
+  await typeText(document.getElementById("readTitle"), readTitle, 55);
+  await sleep(700);
+
+  await typeText(document.getElementById("letter"), letter, 22);
+
+  document.getElementById("cursor").style.display = "none";
+}
+
 window.addEventListener("load", () => {
-  setTimeout(typeNextCharacter, 800);
+  setTimeout(startPage, 700);
 });
 </script>
 </body>
