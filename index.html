@@ -6,8 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>From ATA to Mr FLOBI</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-
 <style>
 * {
   box-sizing: border-box;
@@ -16,122 +14,114 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: linear-gradient(135deg, #07152e, #142d50, #020817);
-  color: white;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 35px 22px;
 }
 
 .container {
-  padding: 30px 20px;
-  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
 }
 
-.message {
-  font-size: clamp(22px, 5vw, 38px);
-  font-weight: bold;
-  margin: 25px 0;
-  min-height: 48px;
-  text-shadow: 0 0 15px rgba(255,255,255,.35);
+#letter {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.85;
+  font-weight: 400;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
-.christmas {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(48px, 10vw, 85px);
-  color: #ffd875;
-  text-shadow: 0 0 20px #d69b36;
-  margin-top: 35px;
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 20px;
+  background: white;
+  margin-left: 3px;
+  animation: blink 0.8s infinite;
+  vertical-align: middle;
 }
 
-button {
-  margin-top: 25px;
-  padding: 13px 25px;
-  border: 1px solid #e6c77a;
-  border-radius: 30px;
-  background: transparent;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
-button:hover {
-  background: #e6c77a;
-  color: #07152e;
+@media (max-width: 600px) {
+  body {
+    padding: 25px 17px;
+  }
+
+  #letter {
+    font-size: 16px;
+    line-height: 1.8;
+  }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
-  <div class="message" id="line1"></div>
-  <div class="message" id="line2"></div>
-  <div class="message" id="line3"></div>
-  <div class="christmas" id="line4"></div>
-  <button id="startButton" onclick="startGreeting()">
-    Click to begin ✨
-  </button>
+  <div id="letter"></div><span class="cursor" id="cursor"></span>
 </div>
 
 <script>
-const messages = [
-  { id: "line1", text: "Hi Mr Falobi," },
-  { id: "line2", text: "I hope you have a wonderful day!" },
-  { id: "line3", text: "From ATA, with respect." },
-  { id: "line4", text: "Happy Christmas" }
-];
+const message = `Dear/ Falobi, Oluwafemi
 
-let audioContext;
+First of all, please accept my apologies for raising this request Following our online interview on 17 December.
 
-function clickSound() {
-  if (!audioContext) return;
+During our meeting, I felt that it would have been beneficial to undertake a practical assessment covering the areas of Cyber Security in which I have knowledge, experience and regularly practise through hands-on activities.
 
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
+My intention is to have my current abilities assessed so that I can begin my studies at the level you consider most appropriate for my knowledge and practical skills.
 
-  oscillator.type = "sine";
-  oscillator.frequency.value = 650;
-  gain.gain.value = 0.025;
+Unfortunately, our interview time was limited, so I would be very grateful if you could consider giving me an opportunity to complete a practical assessment about my entry level or course placement.
 
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
+I would particularly welcome an assessment covering the following areas:
 
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime + 0.035);
-}
+Nmap and network scanning
+DNS and networking
+Network Ports
+Python
+SQL and SQL Injection
+MobSF (Mobile Security Framework)
+Ngrok
+Kali Linux
+Graphics
+Google Flow
+Google Dorking
+Malicious and suspicious URL analysis
 
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
+I would also like to emphasise one important point: I am a learner.
 
-async function typeMessage(element, text) {
-  for (const character of text) {
-    element.textContent += character;
-    if (character !== " ") clickSound();
-    await sleep(65);
+I do not claim to know everything, and I fully understand that there is still a great deal for me to learn. However, I am genuinely passionate about Cyber Security, highly motivated, and enthusiastic about developing my knowledge through both academic study and practical experience.
+
+I would welcome the opportunity to demonstrate what I can currently do, identify my weaknesses, and build my future studies on a suitable foundation.
+
+Thank you very much for your time, consideration and understanding.
+
+Kind regards,
+Ata A Karam`;
+
+const output = document.getElementById("letter");
+const cursor = document.getElementById("cursor");
+
+let index = 0;
+
+function typeNextCharacter() {
+  if (index < message.length) {
+    output.textContent += message.charAt(index);
+    index++;
+    window.scrollTo(0, document.body.scrollHeight);
+    setTimeout(typeNextCharacter, 25);
+  } else {
+    cursor.style.display = "none";
   }
 }
 
-async function startGreeting() {
-  const button = document.getElementById("startButton");
-  button.style.display = "none";
-
-  audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  await audioContext.resume();
-
-  for (const message of messages) {
-    await typeMessage(
-      document.getElementById(message.id),
-      message.text
-    );
-    await sleep(700);
-  }
-}
+window.addEventListener("load", () => {
+  setTimeout(typeNextCharacter, 800);
+});
 </script>
-
 </body>
 </html>
