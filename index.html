@@ -3,80 +3,108 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>From ATA</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(135deg,#101126,#171832,#080b1c);
-  color: white;
-  font-family: Georgia,serif;
-  padding: 30px 20px;
+  background: linear-gradient(135deg, #07152e, #142d50, #020817);
+  color: #ffffff;
+  font-family: Georgia, serif;
 }
 
 .container {
-  max-width: 850px;
+  width: 100%;
+  max-width: 950px;
   margin: auto;
+  padding: 35px 24px 70px;
 }
 
 .greeting {
   text-align: center;
-  padding: 30px 5px 50px;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-.greeting div {
-  margin: 25px 0;
+.message {
   font-weight: bold;
-  text-shadow: 0 0 12px #ffffff33;
-  min-height: 35px;
+  text-align: center;
+  margin: 20px 0;
+  min-height: 45px;
+  text-shadow: 0 0 15px rgba(255,255,255,.35);
 }
 
-#line1 { font-size: clamp(32px,6vw,48px); }
-#line2 { font-size: clamp(22px,4vw,29px); }
-#line3 { font-size: clamp(20px,3.5vw,25px); }
+#line1 {
+  font-size: clamp(34px, 6vw, 52px);
+}
+
+#line2 {
+  font-size: clamp(23px, 4vw, 32px);
+}
+
+#line3 {
+  font-size: clamp(21px, 3.5vw, 28px);
+}
 
 #christmas {
-  font-family: 'Great Vibes',cursive;
-  font-size: clamp(45px,8vw,65px);
-  color: #f9d98a;
-}
-
-#readTitle {
-  text-align: center;
-  font-size: clamp(22px,4vw,30px);
-  font-weight: bold;
-  margin: 20px 0 40px;
-}
-
-#letter {
-  font-family: Arial,Helvetica,sans-serif;
-  font-size: 18px;
-  line-height: 1.9;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(52px, 9vw, 85px);
+  color: #ffd875;
+  text-shadow: 0 0 20px #d69b36;
+  margin-top: 30px;
+  min-height: 85px;
 }
 
 #startButton {
   display: block;
-  margin: 15px auto;
-  padding: 13px 25px;
+  margin: 15px auto 35px;
+  padding: 14px 30px;
   border: 1px solid #e6c77a;
   border-radius: 30px;
   background: transparent;
   color: white;
-  font-size: 16px;
+  font-size: 17px;
   cursor: pointer;
 }
 
 #startButton:hover {
   background: #e6c77a;
-  color: #101126;
+  color: #07152e;
+}
+
+#emailSection {
+  display: none;
+  margin-top: 45px;
+  animation: fadeIn 1.5s ease;
+}
+
+#readTitle {
+  text-align: center;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: bold;
+  margin: 20px 0 45px;
+  color: #f5d88b;
+}
+
+#letter {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #ffffff;
+  text-align: left;
 }
 
 .cursor {
@@ -87,24 +115,35 @@ body {
   animation: blink .8s infinite;
 }
 
-@keyframes blink { 50% { opacity: 0; } }
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-  <div class="greeting">
-    <div id="line1"></div>
-    <div id="line2"></div>
-    <div id="line3"></div>
+  <section class="greeting">
+    <div class="message" id="line1"></div>
+    <div class="message" id="line2"></div>
+    <div class="message" id="line3"></div>
     <div id="christmas"></div>
-  </div>
+  </section>
 
   <button id="startButton">Click to begin ✨</button>
 
-  <div id="readTitle"></div>
-  <div id="letter"></div><span class="cursor" id="cursor"></span>
+  <section id="emailSection">
+    <div id="readTitle"></div>
+    <div id="letter"></div>
+    <span class="cursor" id="cursor"></span>
+  </section>
 
 </div>
 
@@ -151,9 +190,11 @@ Thank you very much for your time, consideration and understanding.
 Kind regards,
 Ata A Karam`;
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const sleep = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
 
 let audioContext;
+let started = false;
 
 function clickSound() {
   if (!audioContext) return;
@@ -167,6 +208,7 @@ function clickSound() {
 
   oscillator.connect(gain);
   gain.connect(audioContext.destination);
+
   oscillator.start();
   oscillator.stop(audioContext.currentTime + 0.035);
 }
@@ -174,34 +216,55 @@ function clickSound() {
 async function typeText(element, text, delay, sound = false) {
   for (const character of text) {
     element.textContent += character;
-    if (sound && character !== " ") clickSound();
+
+    if (sound && character !== " ") {
+      clickSound();
+    }
+
     await sleep(delay);
   }
 }
-
-let started = false;
 
 async function startPage() {
   if (started) return;
   started = true;
 
-  const button = document.getElementById("startButton");
-  button.style.display = "none";
+  document.getElementById("startButton").style.display = "none";
 
   try {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
     await audioContext.resume();
-  } catch (e) {
+  } catch (error) {
     audioContext = null;
   }
 
+  // First three greeting lines with typing sounds
   for (const [id, text] of greetings) {
-    await typeText(document.getElementById(id), text, 65, true);
-    await sleep(500);
+    await typeText(
+      document.getElementById(id),
+      text,
+      65,
+      true
+    );
+
+    await sleep(600);
   }
 
-  await typeText(document.getElementById("christmas"), "Happy Christmas", 85);
-  await sleep(1000);
+  // Christmas message without sound
+  await typeText(
+    document.getElementById("christmas"),
+    "Happy Christmas",
+    85
+  );
+
+  await sleep(1400);
+
+  // Reveal the email only after the greeting
+  const emailSection = document.getElementById("emailSection");
+  emailSection.style.display = "block";
 
   await typeText(
     document.getElementById("readTitle"),
@@ -209,14 +272,23 @@ async function startPage() {
     55
   );
 
-  await sleep(700);
+  await sleep(900);
 
-  await typeText(document.getElementById("letter"), letter, 22);
+  // Full email, silently
+  await typeText(
+    document.getElementById("letter"),
+    letter,
+    22,
+    false
+  );
 
   document.getElementById("cursor").style.display = "none";
 }
 
-document.getElementById("startButton").addEventListener("click", startPage);
+document
+  .getElementById("startButton")
+  .addEventListener("click", startPage);
 </script>
+
 </body>
 </html>
