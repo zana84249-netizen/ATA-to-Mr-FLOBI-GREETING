@@ -15,7 +15,9 @@ if (window.location.search) {
 <style>
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -73,15 +75,14 @@ main {
   max-width: 240px;
 }
 
-.college-photo {
+.college-logo {
   position: absolute;
-  top: 0;
+  top: 8px;
   left: 0;
-  width: 165px;
-  height: 165px;
+  width: 235px;
+  height: 95px;
   object-fit: contain;
-  object-position: center;
-  border-radius: 9px;
+  object-position: left center;
   display: block;
 }
 
@@ -126,9 +127,10 @@ main {
 
   .header { min-height: 135px; }
 
-  .college-photo {
-    width: 115px;
-    height: 115px;
+  .college-logo {
+    width: 165px;
+    height: 75px;
+    top: 5px;
   }
 
   .university {
@@ -138,7 +140,6 @@ main {
   }
 
   .line { font-size: clamp(20px, 5vw, 28px); }
-
   #letter { font-size: 16px; }
 }
 </style>
@@ -151,9 +152,8 @@ main {
 <main>
 <header class="header">
 
-  <!-- College logo: LEFT SIDE ONLY -->
   <img
-    class="college-photo"
+    class="college-logo"
     src="wolcol.png"
     alt="City of Wolverhampton College logo">
 
@@ -197,62 +197,99 @@ My intention is to demonstrate my current abilities and identify the most suitab
 Thank you very much for your time, support and consideration.
 
 Kind regards,
+
 Ata A. Karam`;
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 let audio = null;
 let audioReady = false;
+let audioUnlocked = false;
+let typingFinished = false;
 
-function startKeyboard() {
+async function startKeyboard() {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
 
     audio = new AudioContext();
 
-    audio.resume().then(() => {
-      audioReady = audio.state === "running";
-    }).catch(() => {});
+    await audio.resume();
+
+    audioReady = audio.state === "running";
+    audioUnlocked = audioReady;
   } catch (error) {
-    console.log("Audio unavailable");
+    audioReady = false;
   }
 }
+
+/* Browser fallback: this does not stop or start the webpage.
+   It only unlocks sound if the browser requires user interaction. */
+async function unlockKeyboard() {
+  if (!audio || audioUnlocked || typingFinished) return;
+
+  try {
+    await audio.resume();
+    audioReady = audio.state === "running";
+    audioUnlocked = audioReady;
+  } catch (error) {}
+}
+
+document.addEventListener("pointerdown", unlockKeyboard);
+document.addEventListener("keydown", unlockKeyboard);
 
 function keyboardSound() {
   if (!audio || !audioReady || audio.state !== "running") return;
 
   const now = audio.currentTime;
-  const buffer = audio.createBuffer(
-    1,
-    Math.floor(audio.sampleRate * 0.035),
-    audio.sampleRate
-  );
 
+  // Short mechanical vintage keyboard click
+  const length = Math.floor(audio.sampleRate * 0.025);
+  const buffer = audio.createBuffer(1, length, audio.sampleRate);
   const data = buffer.getChannelData(0);
 
-  for (let i = 0; i < data.length; i++) {
-    data[i] = Math.random() * 2 - 1;
+  for (let i = 0; i < length; i++) {
+    const fade = 1 - (i / length);
+    data[i] = (Math.random() * 2 - 1) * fade;
   }
 
   const noise = audio.createBufferSource();
   noise.buffer = buffer;
 
   const filter = audio.createBiquadFilter();
-  filter.type = "highpass";
-  filter.frequency.value = 1200;
+  filter.type = "bandpass";
+  filter.frequency.value = 1800;
+  filter.Q.value = 0.8;
 
   const gain = audio.createGain();
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.12, now + 0.003);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+  gain.gain.exponentialRampToValueAtTime(0.16, now + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
 
   noise.connect(filter);
   filter.connect(gain);
   gain.connect(audio.destination);
 
   noise.start(now);
-  noise.stop(now + 0.04);
+  noise.stop(now + 0.03);
+
+  // A small mechanical key release sound
+  const oscillator = audio.createOscillator();
+  const clickGain = audio.createGain();
+
+  oscillator.type = "square";
+  oscillator.frequency.setValueAtTime(950, now);
+  oscillator.frequency.exponentialRampToValueAtTime(350, now + 0.018);
+
+  clickGain.gain.setValueAtTime(0.0001, now);
+  clickGain.gain.exponentialRampToValueAtTime(0.035, now + 0.002);
+  clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+
+  oscillator.connect(clickGain);
+  clickGain.connect(audio.destination);
+
+  oscillator.start(now);
+  oscillator.stop(now + 0.022);
 }
 
 function followTyping(element) {
@@ -284,16 +321,20 @@ async function type(id, text, delay) {
 }
 
 async function run() {
-  startKeyboard();
+  // Try to start the keyboard sound automatically.
+  await startKeyboard();
 
   for (const [id, text] of greetings) {
     await type(id, text, 48);
     await wait(450);
   }
 
+  typingFinished = true;
+
   if (audio) {
     await audio.close().catch(() => {});
     audio = null;
+    audioReady = false;
   }
 
   await wait(700);
