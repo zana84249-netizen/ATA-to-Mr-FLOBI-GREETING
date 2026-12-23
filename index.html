@@ -7,18 +7,27 @@
 <title>A Special Message for Mr FLOBI</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   color: white;
   font-family: Georgia, serif;
-  background:
+  background-color: #07152e;
+  background-image:
     linear-gradient(rgba(4,15,35,.88),rgba(4,15,35,.88)),
-    url("https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg")
-    center / 420px no-repeat fixed,
-    #07152e;
+    url("https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 420px;
+  background-attachment: fixed;
   overflow-x: hidden;
 }
 
@@ -36,6 +45,7 @@ h1 {
   text-align: center;
   color: #55e6ff;
   letter-spacing: 3px;
+  font-size: 32px;
 }
 
 #message {
@@ -43,10 +53,10 @@ h1 {
   line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  min-height: 300px;
 }
 
 .cursor {
-  display: inline-block;
   color: #55e6ff;
   animation: blink .7s infinite;
 }
@@ -59,21 +69,23 @@ h1 {
   text-align: center;
   margin-top: 35px;
   color: #8edfff;
+  font-size: 18px;
 }
-
 </style>
 </head>
 
 <body>
 
 <div class="container">
-  <h1>FROM ATA ❤️</h1>
 
-  <div id="message"></div><span class="cursor">|</span>
+<h1>FROM ATA</h1>
 
-  <div class="footer">
-    Merry Christmas & Happy New Year, Mr FLOBI!
-  </div>
+<div id="message"></div><span class="cursor">|</span>
+
+<div class="footer">
+Merry Christmas &amp; Happy New Year, Mr FLOBI!
+</div>
+
 </div>
 
 <script>
@@ -89,18 +101,16 @@ Thank you for your kindness and support.
 Wishing you and your family all the best.
 
 With warm regards,
-Ata A Karam ❤️`;
+Ata A Karam`;
 
 const output = document.getElementById("message");
 let index = 0;
 
 function typeMessage() {
   if (index < message.length) {
-    const char = message.charAt(index);
-    output.textContent += char;
+    output.textContent += message.charAt(index);
     index++;
 
-    // Automatically scroll as the message is typed
     window.scrollTo({
       top: document.body.scrollHeight,
       behavior: "smooth"
@@ -110,7 +120,6 @@ function typeMessage() {
   }
 }
 
-// Start automatically
 window.addEventListener("load", () => {
   setTimeout(typeMessage, 1000);
 });
