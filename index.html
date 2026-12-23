@@ -1,21 +1,120 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Message for Mr FLOBI</title>
+
+<style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   min-height: 100vh;
   color: white;
   font-family: Georgia, serif;
-  background-color: #07152e;
-
-  background-image:
-    linear-gradient(
-      rgba(4, 15, 35, 0.86),
-      rgba(4, 15, 35, 0.86)
-    ),
-    url("https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg");
-
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  background-attachment: fixed;
+  background:
+    linear-gradient(rgba(4,15,35,.88),rgba(4,15,35,.88)),
+    url("https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg")
+    center / 420px no-repeat fixed,
+    #07152e;
   overflow-x: hidden;
 }
+
+.container {
+  width: min(850px, 92%);
+  margin: 45px auto;
+  padding: 30px;
+  background: rgba(4,18,42,.88);
+  border: 1px solid #1b9aaa;
+  border-radius: 18px;
+  box-shadow: 0 0 35px #087b91;
+}
+
+h1 {
+  text-align: center;
+  color: #55e6ff;
+  letter-spacing: 3px;
+}
+
+#message {
+  font-size: 19px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cursor {
+  display: inline-block;
+  color: #55e6ff;
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #8edfff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>FROM ATA ❤️</h1>
+
+  <div id="message"></div><span class="cursor">|</span>
+
+  <div class="footer">
+    Merry Christmas & Happy New Year, Mr FLOBI!
+  </div>
+</div>
+
+<script>
+const message = `Dear Mr FLOBI,
+
+I wish you a wonderful day and a Happy New Year.
+Merry Christmas!
+
+May this special season bring you happiness,
+peace, success and beautiful moments.
+
+Thank you for your kindness and support.
+Wishing you and your family all the best.
+
+With warm regards,
+Ata A Karam ❤️`;
+
+const output = document.getElementById("message");
+let index = 0;
+
+function typeMessage() {
+  if (index < message.length) {
+    const char = message.charAt(index);
+    output.textContent += char;
+    index++;
+
+    // Automatically scroll as the message is typed
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: "smooth"
+    });
+
+    setTimeout(typeMessage, 75);
+  }
+}
+
+// Start automatically
+window.addEventListener("load", () => {
+  setTimeout(typeMessage, 1000);
+});
+</script>
+
+</body>
+</html>
