@@ -7,13 +7,9 @@
 <title>A Special Message for Mr FLOBI</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -22,11 +18,11 @@ body {
   font-family: Georgia, serif;
   background-color: #07152e;
   background-image:
-    linear-gradient(rgba(4,15,35,.88),rgba(4,15,35,.88)),
+    linear-gradient(rgba(4,15,35,.82),rgba(4,15,35,.82)),
     url("https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 420px;
+  background-size: min(75vw, 520px);
   background-attachment: fixed;
   overflow-x: hidden;
 }
@@ -77,15 +73,11 @@ h1 {
 <body>
 
 <div class="container">
-
-<h1>FROM ATA</h1>
-
-<div id="message"></div><span class="cursor">|</span>
-
-<div class="footer">
-Merry Christmas &amp; Happy New Year, Mr FLOBI!
-</div>
-
+  <h1>FROM ATA</h1>
+  <div id="message"></div><span class="cursor">|</span>
+  <div class="footer">
+    Merry Christmas &amp; Happy New Year, Mr FLOBI!
+  </div>
 </div>
 
 <script>
@@ -105,14 +97,47 @@ Ata A Karam`;
 
 const output = document.getElementById("message");
 let index = 0;
+let started = false;
+let audioContext;
+
+function keyboardSound() {
+  try {
+    if (!audioContext) {
+      audioContext = new (window.AudioContext ||
+        window.webkitAudioContext)();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "square";
+    oscillator.frequency.value = 850 + Math.random() * 250;
+
+    gain.gain.setValueAtTime(0.025, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, audioContext.currentTime + 0.035
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.04);
+  } catch (e) {}
+}
 
 function typeMessage() {
   if (index < message.length) {
-    output.textContent += message.charAt(index);
+    const char = message.charAt(index);
+    output.textContent += char;
+
+    if (char !== " " && char !== "\n") {
+      keyboardSound();
+    }
+
     index++;
 
     window.scrollTo({
-      top: document.body.scrollHeight,
+      top: document.documentElement.scrollHeight,
       behavior: "smooth"
     });
 
@@ -120,8 +145,20 @@ function typeMessage() {
   }
 }
 
+function startMessage() {
+  if (started) return;
+  started = true;
+
+  if (audioContext && audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  typeMessage();
+}
+
 window.addEventListener("load", () => {
-  setTimeout(typeMessage, 1000);
+  // Browser audio requires the visitor's first interaction.
+  document.body.addEventListener("click", startMessage, { once: true });
 });
 </script>
 
