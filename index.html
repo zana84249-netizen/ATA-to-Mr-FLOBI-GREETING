@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Special Message for Mr FLOBI</title>
 
 <style>
@@ -18,23 +18,23 @@ body {
   font-family: Georgia, serif;
   background-color: #07152e;
   background-image:
-    linear-gradient(rgba(4,15,35,.82),rgba(4,15,35,.82)),
+    linear-gradient(rgba(4,15,35,.78),rgba(4,15,35,.78)),
     url("https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: min(75vw, 520px);
+  background-size: 460px;
   background-attachment: fixed;
   overflow-x: hidden;
 }
 
 .container {
   width: min(850px, 92%);
-  margin: 45px auto;
+  margin: 40px auto;
   padding: 30px;
-  background: rgba(4,18,42,.88);
+  background: rgba(4,18,42,.86);
   border: 1px solid #1b9aaa;
   border-radius: 18px;
-  box-shadow: 0 0 35px #087b91;
+  box-shadow: 0 0 30px #087b91;
 }
 
 h1 {
@@ -49,7 +49,6 @@ h1 {
   line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  min-height: 300px;
 }
 
 .cursor {
@@ -61,11 +60,41 @@ h1 {
   50% { opacity: 0; }
 }
 
+.read-button {
+  display: block;
+  margin: 35px auto;
+  padding: 15px 25px;
+  border: 1px solid #55e6ff;
+  border-radius: 8px;
+  background: #07395a;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #087b91;
+}
+
+.read-button:hover {
+  background: #075477;
+}
+
+#emailContent {
+  display: none;
+  margin-top: 25px;
+  padding: 25px;
+  border-top: 1px solid #55e6ff;
+  line-height: 1.9;
+  font-size: 18px;
+}
+
+#emailContent.show {
+  display: block;
+}
+
 .footer {
   text-align: center;
   margin-top: 35px;
   color: #8edfff;
-  font-size: 18px;
 }
 </style>
 </head>
@@ -73,11 +102,52 @@ h1 {
 <body>
 
 <div class="container">
-  <h1>FROM ATA</h1>
-  <div id="message"></div><span class="cursor">|</span>
-  <div class="footer">
-    Merry Christmas &amp; Happy New Year, Mr FLOBI!
-  </div>
+
+<h1>FROM ATA</h1>
+
+<div id="message"></div><span class="cursor">|</span>
+
+<button class="read-button" id="readButton" onclick="openEmail()" style="display:none">
+PLEASE READ MY EMAIL
+</button>
+
+<div id="emailContent">
+<h2>Cyber Security Practical Assessment</h2>
+
+<p>Dear Mr FLOBI,</p>
+
+<p>Thank you for your time and for the online interview on 17 December.</p>
+
+<p>Following our discussion, I would appreciate the opportunity to demonstrate my practical Cyber Security knowledge and skills through a practical assessment.</p>
+
+<p>I would be happy to demonstrate my experience in the following areas:</p>
+
+<ul>
+<li>Python programming and practical applications.</li>
+<li>Kali Linux and cybersecurity tools.</li>
+<li>Nmap and network scanning.</li>
+<li>DNS, networking and open ports.</li>
+<li>MobSF and mobile security analysis.</li>
+<li>Ngrok and secure testing environments.</li>
+<li>Google Dorking and online investigation.</li>
+<li>SQL and SQL Injection awareness.</li>
+<li>Suspicious URL analysis and phishing awareness.</li>
+</ul>
+
+<p>My aim is to demonstrate my practical abilities, problem-solving skills and commitment to developing my knowledge in Cyber Security.</p>
+
+<p>I would be grateful for your guidance and the opportunity to undertake this assessment.</p>
+
+<p>Thank you again for your time and consideration.</p>
+
+<p>Kind regards,<br>
+Ata A Karam</p>
+</div>
+
+<div class="footer">
+Merry Christmas &amp; Happy New Year, Mr FLOBI!
+</div>
+
 </div>
 
 <script>
@@ -97,68 +167,70 @@ Ata A Karam`;
 
 const output = document.getElementById("message");
 let index = 0;
+let audio;
 let started = false;
-let audioContext;
 
 function keyboardSound() {
   try {
-    if (!audioContext) {
-      audioContext = new (window.AudioContext ||
-        window.webkitAudioContext)();
-    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!audio) audio = new AC();
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
 
     oscillator.type = "square";
-    oscillator.frequency.value = 850 + Math.random() * 250;
+    oscillator.frequency.value = 900;
 
-    gain.gain.setValueAtTime(0.025, audioContext.currentTime);
+    gain.gain.setValueAtTime(.02, audio.currentTime);
     gain.gain.exponentialRampToValueAtTime(
-      0.001, audioContext.currentTime + 0.035
+      .001, audio.currentTime + .04
     );
 
     oscillator.connect(gain);
-    gain.connect(audioContext.destination);
+    gain.connect(audio.destination);
     oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.04);
-  } catch (e) {}
+    oscillator.stop(audio.currentTime + .04);
+  } catch(e) {}
 }
 
 function typeMessage() {
-  if (index < message.length) {
-    const char = message.charAt(index);
-    output.textContent += char;
-
-    if (char !== " " && char !== "\n") {
-      keyboardSound();
-    }
-
-    index++;
-
-    window.scrollTo({
-      top: document.documentElement.scrollHeight,
-      behavior: "smooth"
-    });
-
-    setTimeout(typeMessage, 75);
+  if (index >= message.length) {
+    document.getElementById("readButton").style.display = "block";
+    return;
   }
+
+  const char = message.charAt(index);
+  output.textContent += char;
+
+  if (char !== " " && char !== "\n") keyboardSound();
+
+  index++;
+
+  window.scrollTo({
+    top: document.documentElement.scrollHeight,
+    behavior: "smooth"
+  });
+
+  setTimeout(typeMessage, 75);
 }
 
 function startMessage() {
   if (started) return;
   started = true;
-
-  if (audioContext && audioContext.state === "suspended") {
-    audioContext.resume();
-  }
-
+  if (audio && audio.state === "suspended") audio.resume();
   typeMessage();
 }
 
+function openEmail() {
+  const content = document.getElementById("emailContent");
+  content.classList.toggle("show");
+  if (content.classList.contains("show")) {
+    content.scrollIntoView({behavior:"smooth"});
+  }
+}
+
 window.addEventListener("load", () => {
-  // Browser audio requires the visitor's first interaction.
-  document.body.addEventListener("click", startMessage, { once: true });
+  document.addEventListener("click", startMessage, {once:true});
 });
 </script>
 
