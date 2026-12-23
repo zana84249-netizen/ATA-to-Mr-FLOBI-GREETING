@@ -3,8 +3,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Special Message for Mr FLOBI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Greetings – Mr FLOBI</title>
+
+<script>
+if (window.location.search) {
+  history.replaceState(null, "", location.pathname + location.hash);
+}
+</script>
 
 <style>
 * { box-sizing: border-box; }
@@ -18,196 +24,307 @@ body {
   font-family: Georgia, serif;
   background-color: #07152e;
   background-image:
-    linear-gradient(rgba(4,15,35,.78),rgba(4,15,35,.78)),
-    url("https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg");
+    linear-gradient(rgba(4,15,35,.84), rgba(4,15,35,.84)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Kali-dragon-icon.svg");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 460px;
+  background-size: cover;
   background-attachment: fixed;
   overflow-x: hidden;
 }
 
-.container {
-  width: min(850px, 92%);
-  margin: 40px auto;
-  padding: 30px;
-  background: rgba(4,18,42,.86);
-  border: 1px solid #1b9aaa;
-  border-radius: 18px;
-  box-shadow: 0 0 30px #087b91;
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image: radial-gradient(white 1px, transparent 1.5px);
+  background-size: 45px 45px;
+  z-index: 0;
 }
 
-h1 {
+.tree {
+  position: fixed;
+  right: 2%;
+  bottom: 0;
+  font-size: clamp(100px,20vw,220px);
+  opacity: .22;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 950px;
+  margin: auto;
+  padding: 15px 22px 70px;
   text-align: center;
-  color: #55e6ff;
-  letter-spacing: 3px;
-  font-size: 32px;
 }
 
-#message {
-  font-size: 19px;
-  line-height: 1.9;
+.header {
+  position: relative;
+  width: 100%;
+  min-height: 175px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.university {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #f4d58b;
+  font-weight: bold;
+  max-width: 240px;
+}
+
+.college-photo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 165px;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+#opening {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.line {
+  font-weight: bold;
+  color: #ffe4a2;
+  text-shadow: 0 0 15px #c99a48;
+  font-size: clamp(22px,4vw,35px);
+  line-height: 1.5;
+  scroll-margin-top: 20px;
+}
+
+#emailTitle {
+  margin: 45px 0 25px;
+  color: #f5d88b;
+  font-size: clamp(23px,4vw,32px);
+  scroll-margin-top: 20px;
+}
+
+#letter {
+  display: none;
+  text-align: left;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.cursor {
-  color: #55e6ff;
-  animation: blink .7s infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-.read-button {
-  display: none;
+  overflow-wrap: break-word;
+  font: 18px/1.9 Arial,sans-serif;
+  max-width: 800px;
   margin: 30px auto;
-  padding: 15px 25px;
-  border: 1px solid #55e6ff;
-  border-radius: 8px;
-  background: #07395a;
-  color: white;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 0 15px #087b91;
+  scroll-margin-top: 25px;
 }
 
-.read-button:hover {
-  background: #075477;
-}
+@media(max-width:600px) {
+  main { padding: 15px 14px 60px; }
+  .header { min-height: 135px; }
 
-#emailContent {
-  display: none;
-  margin-top: 25px;
-  padding: 25px;
-  border-top: 1px solid #55e6ff;
-  line-height: 1.9;
-  font-size: 18px;
-}
+  .college-photo {
+    width: 115px;
+    height: 115px;
+  }
 
-#emailContent.show {
-  display: block;
-}
+  .university {
+    font-size: 11px;
+    letter-spacing: 1px;
+    max-width: 170px;
+  }
 
-#emailContent h2 {
-  color: #55e6ff;
-  text-align: center;
-}
-
-#emailContent li {
-  margin-bottom: 8px;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 35px;
-  color: #8edfff;
-  font-size: 18px;
+  .line { font-size: clamp(20px,5vw,28px); }
+  #letter { font-size: 16px; }
 }
 </style>
 </head>
 
 <body>
+<div class="snow"></div>
+<div class="tree">🎄</div>
 
-<div class="container">
+<main>
+<header class="header">
+  <img class="college-photo"
+       src="download.webp"
+       alt="City of Wolverhampton College">
 
-<h1>FROM ATA</h1>
+  <div class="university">
+    UNIVERSITY OF WOLVERHAMPTON
+  </div>
+</header>
 
-<div id="message"></div>
-<span class="cursor" id="cursor">|</span>
+<section id="opening">
+  <div class="line" id="mainGreeting"></div>
+  <div class="line" id="wish"></div>
+  <div class="line" id="respect"></div>
+  <div class="line" id="readPrompt"></div>
+</section>
 
-<button class="read-button" id="readButton" onclick="openEmail()">
-PLEASE READ MY EMAIL
-</button>
-
-<div id="emailContent">
-
-<h2>Cyber Security Practical Assessment</h2>
-
-<p>Dear Mr FLOBI,</p>
-
-<p>Thank you for the online interview on 17 December.</p>
-
-<p>Following our discussion, I would like to request a practical Cyber Security assessment covering the following areas:</p>
-
-<ul>
-<li>Nmap and network scanning</li>
-<li>DNS, networking and open ports</li>
-<li>Python and SQL / SQL Injection</li>
-<li>MobSF and mobile security</li>
-<li>Ngrok and Kali Linux</li>
-<li>Graphics, Google Flow and Google Dorking</li>
-<li>Suspicious URL analysis</li>
-</ul>
-
-<p>I would appreciate the opportunity to demonstrate my practical knowledge and skills.</p>
-
-<p>Kind regards,<br>
-Ata A Karam</p>
-
-</div>
-
-<div class="footer">
-Merry Christmas &amp; Happy New Year, Mr FLOBI!
-</div>
-
-</div>
+<h2 id="emailTitle"></h2>
+<div id="letter"></div>
+</main>
 
 <script>
-const message = `Dear Mr FLOBI,
+const greetings = [
+  ["mainGreeting", "Merry Christmas and Happy New Year, Mr FLOBI!"],
+  ["wish", "I wish you a wonderful Christmas, a joyful New Year, and a happy, healthy and successful year ahead."],
+  ["respect", "With Respect."],
+  ["readPrompt", "Please Read the Email..."]
+];
 
-I wish you a wonderful day and a Happy New Year.
-Merry Christmas!
+const letter = `Dear Mr FLOBI,
 
-May this special season bring you happiness,
-peace, success and beautiful moments.
+Thank you for the online interview on 17 December.
 
-Thank you for your kindness and support.
-Wishing you and your family all the best.
+Following our discussion, I would like to request a practical Cyber Security assessment covering the following areas:
 
-With warm regards,
+- Nmap and network scanning
+- DNS, networking and open ports
+- Python and SQL / SQL Injection
+- MobSF and mobile security
+- Ngrok and Kali Linux
+- Graphics, Google Flow and Google Dorking
+- Suspicious URL analysis
+
+I would appreciate the opportunity to demonstrate my practical knowledge and skills.
+
+Kind regards,
 Ata A Karam`;
 
-const output = document.getElementById("message");
-const cursor = document.getElementById("cursor");
-const button = document.getElementById("readButton");
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-let index = 0;
+let audio = null;
+let audioReady = false;
 
-function typeMessage() {
-  if (index < message.length) {
-    output.textContent += message.charAt(index);
-    index++;
+function startKeyboard() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
 
-    window.scrollTo({
-      top: document.documentElement.scrollHeight,
-      behavior: "smooth"
+    audio = new AudioContext();
+
+    audio.resume().then(() => {
+      audioReady = audio.state === "running";
+    }).catch(() => {
+      audioReady = false;
     });
-
-    setTimeout(typeMessage, 75);
-  } else {
-    cursor.style.display = "none";
-    button.style.display = "block";
+  } catch (error) {
+    audioReady = false;
   }
 }
 
-function openEmail() {
-  const content = document.getElementById("emailContent");
-  content.classList.add("show");
-  button.style.display = "none";
+function keyboardSound() {
+  if (!audio || !audioReady || audio.state !== "running") return;
 
-  content.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  const now = audio.currentTime;
+  const length = Math.floor(audio.sampleRate * 0.035);
+  const buffer = audio.createBuffer(1, length, audio.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < length; i++) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+  }
+
+  const noise = audio.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = audio.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = 1800;
+  filter.Q.value = 0.8;
+
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.16, now + 0.003);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(audio.destination);
+  noise.start(now);
+  noise.stop(now + 0.04);
+
+  const oscillator = audio.createOscillator();
+  const clickGain = audio.createGain();
+
+  oscillator.type = "square";
+  oscillator.frequency.setValueAtTime(950, now);
+  oscillator.frequency.exponentialRampToValueAtTime(350, now + 0.018);
+
+  clickGain.gain.setValueAtTime(0.0001, now);
+  clickGain.gain.exponentialRampToValueAtTime(0.035, now + 0.002);
+  clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+
+  oscillator.connect(clickGain);
+  clickGain.connect(audio.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 0.022);
 }
 
-window.addEventListener("load", () => {
-  setTimeout(typeMessage, 1000);
-});
-</script>
+function followTyping(element) {
+  const rect = element.getBoundingClientRect();
 
+  if (rect.bottom > window.innerHeight - 65) {
+    window.scrollTo({
+      top: window.scrollY + rect.bottom - window.innerHeight + 100,
+      behavior: "auto"
+    });
+  }
+}
+
+async function type(id, text, delay) {
+  const element = document.getElementById(id);
+
+  for (const character of text) {
+    element.textContent += character;
+
+    if (character !== " " && character !== "\n") {
+      keyboardSound();
+    }
+
+    followTyping(element);
+    await wait(delay);
+  }
+
+  followTyping(element);
+}
+
+async function run() {
+  startKeyboard();
+
+  for (const [id, text] of greetings) {
+    await type(id, text, 48);
+    await wait(450);
+  }
+
+  if (audio) {
+    await audio.close().catch(() => {});
+    audio = null;
+    audioReady = false;
+  }
+
+  await wait(700);
+
+  const title = document.getElementById("emailTitle");
+  title.textContent = "Your Message";
+  followTyping(title);
+
+  const message = document.getElementById("letter");
+  message.style.display = "block";
+
+  await type("letter", letter, 18);
+}
+
+run();
+</script>
 </body>
 </html>
