@@ -3,13 +3,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Special Message for Mr FLOBI</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -62,7 +66,7 @@ h1 {
 
 .read-button {
   display: block;
-  margin: 35px auto;
+  margin: 30px auto;
   padding: 15px 25px;
   border: 1px solid #55e6ff;
   border-radius: 8px;
@@ -91,10 +95,20 @@ h1 {
   display: block;
 }
 
+#emailContent h2 {
+  color: #55e6ff;
+  text-align: center;
+}
+
+#emailContent li {
+  margin-bottom: 8px;
+}
+
 .footer {
   text-align: center;
   margin-top: 35px;
   color: #8edfff;
+  font-size: 18px;
 }
 </style>
 </head>
@@ -105,43 +119,38 @@ h1 {
 
 <h1>FROM ATA</h1>
 
-<div id="message"></div><span class="cursor">|</span>
+<div id="message"></div>
+<span class="cursor" id="cursor">|</span>
 
-<button class="read-button" id="readButton" onclick="openEmail()" style="display:none">
+<button class="read-button" id="readButton" onclick="openEmail()">
 PLEASE READ MY EMAIL
 </button>
 
 <div id="emailContent">
+
 <h2>Cyber Security Practical Assessment</h2>
 
 <p>Dear Mr FLOBI,</p>
 
-<p>Thank you for your time and for the online interview on 17 December.</p>
+<p>Thank you for the online interview on 17 December.</p>
 
-<p>Following our discussion, I would appreciate the opportunity to demonstrate my practical Cyber Security knowledge and skills through a practical assessment.</p>
-
-<p>I would be happy to demonstrate my experience in the following areas:</p>
+<p>Following our discussion, I would like to request a practical Cyber Security assessment covering the following areas:</p>
 
 <ul>
-<li>Python programming and practical applications.</li>
-<li>Kali Linux and cybersecurity tools.</li>
-<li>Nmap and network scanning.</li>
-<li>DNS, networking and open ports.</li>
-<li>MobSF and mobile security analysis.</li>
-<li>Ngrok and secure testing environments.</li>
-<li>Google Dorking and online investigation.</li>
-<li>SQL and SQL Injection awareness.</li>
-<li>Suspicious URL analysis and phishing awareness.</li>
+<li>Nmap and network scanning</li>
+<li>DNS, networking and open ports</li>
+<li>Python and SQL / SQL Injection</li>
+<li>MobSF and mobile security</li>
+<li>Ngrok and Kali Linux</li>
+<li>Graphics, Google Flow and Google Dorking</li>
+<li>Suspicious URL analysis</li>
 </ul>
 
-<p>My aim is to demonstrate my practical abilities, problem-solving skills and commitment to developing my knowledge in Cyber Security.</p>
-
-<p>I would be grateful for your guidance and the opportunity to undertake this assessment.</p>
-
-<p>Thank you again for your time and consideration.</p>
+<p>I would appreciate the opportunity to demonstrate my practical knowledge and skills.</p>
 
 <p>Kind regards,<br>
 Ata A Karam</p>
+
 </div>
 
 <div class="footer">
@@ -160,49 +169,55 @@ May this special season bring you happiness,
 peace, success and beautiful moments.
 
 Thank you for your kindness and support.
-Wishing you and your family all the best.
-
-With warm regards,
-Ata A Karam`;
+Wishing you and your family all the best.`;
 
 const output = document.getElementById("message");
+const cursor = document.getElementById("cursor");
+
 let index = 0;
-let audio;
 let started = false;
+let audioContext;
 
 function keyboardSound() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!audio) audio = new AC();
 
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
+    if (!audioContext) {
+      audioContext = new AC();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
 
     oscillator.type = "square";
-    oscillator.frequency.value = 900;
+    oscillator.frequency.value = 900 + Math.random() * 150;
 
-    gain.gain.setValueAtTime(.02, audio.currentTime);
+    gain.gain.setValueAtTime(0.02, audioContext.currentTime);
     gain.gain.exponentialRampToValueAtTime(
-      .001, audio.currentTime + .04
+      0.001,
+      audioContext.currentTime + 0.04
     );
 
     oscillator.connect(gain);
-    gain.connect(audio.destination);
+    gain.connect(audioContext.destination);
+
     oscillator.start();
-    oscillator.stop(audio.currentTime + .04);
-  } catch(e) {}
+    oscillator.stop(audioContext.currentTime + 0.04);
+  } catch (e) {}
 }
 
 function typeMessage() {
   if (index >= message.length) {
-    document.getElementById("readButton").style.display = "block";
+    cursor.style.display = "none";
     return;
   }
 
   const char = message.charAt(index);
   output.textContent += char;
 
-  if (char !== " " && char !== "\n") keyboardSound();
+  if (char !== " " && char !== "\n") {
+    keyboardSound();
+  }
 
   index++;
 
@@ -216,21 +231,31 @@ function typeMessage() {
 
 function startMessage() {
   if (started) return;
+
   started = true;
-  if (audio && audio.state === "suspended") audio.resume();
+
+  if (audioContext && audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
   typeMessage();
 }
 
 function openEmail() {
   const content = document.getElementById("emailContent");
-  content.classList.toggle("show");
-  if (content.classList.contains("show")) {
-    content.scrollIntoView({behavior:"smooth"});
-  }
+  const button = document.getElementById("readButton");
+
+  content.classList.add("show");
+  button.style.display = "none";
+
+  content.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 window.addEventListener("load", () => {
-  document.addEventListener("click", startMessage, {once:true});
+  setTimeout(startMessage, 1000);
 });
 </script>
 
